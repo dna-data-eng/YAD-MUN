@@ -2891,3 +2891,120 @@ textarea:focus-visible {
     text-decoration: underline;
   }
 }
+
+/* ============================================================
+   LEADERSHIP PHOTOS: RESPONSIVE DISPLAY
+   Uses a fixed portrait ratio instead of a fixed pixel height, so
+   photos scale proportionally on every screen and faces are not
+   cropped differently from device to device.
+   ============================================================ */
+
+/* Base (desktop, 4 per row) */
+.leadership-card {
+  min-width: 0; /* old 220px min-width forced single column on phones */
+}
+
+.leadership-card .l-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%; /* keeps heads in frame, trims body instead */
+}
+
+.leadership-card .l-img.l-img-face-zoom {
+  object-position: center 12%;
+}
+
+/* Large desktops: slightly roomier cards */
+@media (min-width: 1200px) {
+  .leadership-card-grid {
+    gap: 28px;
+  }
+
+  .leadership-card {
+    flex: 0 1 calc(25% - 21px);
+  }
+}
+
+/* Small laptops and landscape tablets: 3 per row */
+@media (min-width: 769px) and (max-width: 992px) {
+  .leadership-card-grid {
+    gap: 20px;
+  }
+
+  .leadership-card {
+    flex: 0 1 calc(33.333% - 14px);
+  }
+}
+
+/* Tablets (portrait) and large phones: 2 per row */
+@media (min-width: 481px) and (max-width: 768px) {
+  .leadership-card-grid {
+    gap: 16px;
+  }
+
+  .leadership-card {
+    flex: 0 1 calc(50% - 8px);
+  }
+
+  .leadership-card .l-img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .leadership-card .l-info {
+    padding: 14px 12px 16px;
+  }
+
+  .leadership-card .l-name {
+    font-size: 0.95rem;
+  }
+}
+
+/* Phones: one large, centered photo per row */
+@media (max-width: 480px) {
+  .leadership-card-grid {
+    gap: 20px;
+  }
+
+  .leadership-card {
+    flex: 0 1 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .leadership-card .l-img {
+    aspect-ratio: 4 / 5;
+    object-position: center 18%;
+  }
+}
+
+/* Phones turned sideways: 3 per row so photos are not huge */
+@media (orientation: landscape) and (max-height: 500px) {
+  .leadership-card-grid {
+    gap: 14px;
+  }
+
+  .leadership-card {
+    flex: 0 1 calc(33.333% - 10px);
+    max-width: none;
+    margin: 0;
+  }
+
+  .leadership-card .l-img {
+    aspect-ratio: 1 / 1;
+    object-position: center 15%;
+  }
+}
+
+/* Touch devices: no hover zoom, avoids jumpy images on tap */
+@media (hover: none) {
+  .leadership-card:hover .l-img {
+    transform: none;
+  }
+
+  .leadership-card:hover {
+    transform: none;
+  }
+}
