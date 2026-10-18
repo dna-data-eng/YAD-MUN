@@ -672,6 +672,22 @@ LEADERS_DATA['Ronnie Ato Paintsil'] = `
 <p>His honours include Central Region Media Personality of the Year 2019, Media Personality of the Year 2020 (Online Coastal Radio Awards), a Youth Empowerment Award 2019, and a 2022 nomination for the African Community Achievement Award in the United States.</p>
 `;
 
+LEADERS_DATA['Timothy Acquah'] = `
+<h4>Head of Partnerships, YAD MUN LBG</h4>
+<p>Timothy Acquah is a public service professional, social development advocate, and youth engagement enthusiast who serves as the Head of Partnerships at Youth Ambassadors in Diplomacy &amp; Model United Nations LBG (YAD MUN LBG), Ghana. He brings a strong commitment to public administration, community development, institutional collaboration, and youth empowerment, with a particular interest in building partnerships that create sustainable social impact.</p>
+
+<h4>Public Service</h4>
+<p>Mr. Acquah is employed by Ghana's Local Government Service, where he was officially appointed as an Assistant Social Development Officer on 14 January 2022. Since his appointment, he has demonstrated professionalism, dedication, and a strong sense of responsibility in the discharge of his duties. He currently serves within the Department of Social Welfare and Community Development of his respective Assembly, contributing to initiatives focused on community empowerment, social protection, inclusion, and youth development.</p>
+
+<h4>Professional Experience</h4>
+<p>His professional experience has strengthened his understanding of grassroots governance, community participation, social welfare administration, and the importance of collaborative approaches to development. He recognises that sustainable progress requires effective partnerships among public institutions, civil society organisations, development partners, and young people.</p>
+
+<h4>Vision for YAD MUN LBG</h4>
+<p>Beyond his public service responsibilities, Mr. Acquah is actively interested in youth development, civic engagement, diplomacy, and leadership development. Through his role at YAD MUN LBG, he seeks to foster strategic partnerships, strengthen institutional relationships, and create opportunities for young people to engage meaningfully in international affairs, policy dialogue, and multilateral cooperation.</p>
+
+<p>Driven by a commitment to service, collaboration, and inclusive development, Timothy Acquah continues to champion initiatives that connect institutions, empower communities, and prepare young people to become responsible and engaged contributors to society.</p>
+`;
+
 function openLeaderModal(card) {
   const modal = document.getElementById('leaderModal');
   if (!modal || !card) return;
