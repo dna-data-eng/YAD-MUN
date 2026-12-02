@@ -72,9 +72,7 @@ No package manager, no `node_modules`, no build command. What you edit is exactl
 ├── images/                             # Site photography, leadership portraits, favicon assets
 ├── videos/                             # News & Stories video files (video_one.mp4, video_two.mp4, video_three.mp4)
 ├── supabase_setup.sql                  # One-time SQL to provision the registrations table + security policy
-└── .github/
-    └── workflows/
-        └── supabase-backup.yml         # Weekly automated DB backup + keep-alive ping
+└── .gitignore                          # Keeps environment files and editor files out of git
 ```
 
 ---
@@ -84,8 +82,8 @@ No package manager, no `node_modules`, no build command. What you edit is exactl
 No build tools required.
 
 ```bash
-git clone https://github.com/<your-username>/yadmun.git
-cd yadmun
+git clone https://github.com/dna-data-eng/YAD-MUN.git
+cd YAD-MUN
 ```
 
 Then simply open `index.html` in a browser, or serve it locally to avoid any local file-path quirks:
@@ -99,8 +97,6 @@ npx serve .
 ```
 
 Visit `http://localhost:8000`.
-
-> **Note:** the `images/` and `videos/` folders are not tracked in this repository due to size — place your local copies alongside `index.html` before running, matching the filenames referenced in the HTML.
 
 ---
 
@@ -135,31 +131,13 @@ Database credentials are **never** placed in this file — see below.
 
 The browser submits registrations to `/api/register`, a Vercel Serverless Function, which validates the submission (including a server-side honeypot re-check) and performs the database insert on the server side. If the environment variables above aren't set, that endpoint returns a clear configuration error instead of silently failing.
 
+> **Note:** free-tier Supabase projects pause after a period of inactivity. If registrations stop working, restore the project from the Supabase dashboard.
+
 ### Setting up form delivery (Formspree)
 
 1. Create a free account at [formspree.io](https://formspree.io)
 2. Create a new form, set the delivery inbox to a real, monitored email address
 3. Paste the generated endpoint into `REGISTRATION_ENDPOINT` / `CONTACT_ENDPOINT`
-
----
-
-## Automated Backups
-
-Since a free-tier Supabase project pauses automatically after 7 days of inactivity, this repo includes a GitHub Actions workflow (`.github/workflows/supabase-backup.yml`) that runs weekly and:
-
-1. Queries the `registrations` table (this activity alone prevents the project from ever pausing)
-2. Exports the current data to a dated CSV file
-3. Pushes that file to a **separate, private** backup repository
-
-Member data (names, phone numbers, emails) is never committed to this repository, which is public. Backups are pushed to a private repo instead, via a scoped GitHub Personal Access Token stored as a secret.
-
-**Required repository secrets** (Settings → Secrets and variables → Actions):
-
-| Secret | Purpose |
-|---|---|
-| `SUPABASE_URL` | Your Supabase project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | Full-access key, used only server-side inside the Action — never in `script.js` |
-| `BACKUP_REPO_TOKEN` | A GitHub PAT (`repo` scope) authorized to push to your private backup repo |
 
 ---
 

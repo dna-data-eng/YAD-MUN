@@ -8,7 +8,7 @@
 // (Project Settings → Environment Variables), NOT in this file and
 // NOT in git. This file only reads them via process.env at runtime.
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
@@ -73,4 +73,4 @@ export default async function handler(req, res) {
     console.error('Registration handler error:', err);
     return res.status(500).json({ error: 'Unexpected server error' });
   }
-}
+};
